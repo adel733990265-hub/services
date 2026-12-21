@@ -115,49 +115,57 @@ window.SITE_CONFIG = {
     }
   },
 
-  /* 3 реальных живых кейса — по одному на каждый уровень монтажа */
-  cases: [
+  /* 2 мульти-окна с живыми Reels + 1 широкоформатная сцена YouTube 16:9 */
+  collections: [
     {
-      id: "case-vika-kazbegi",
-      aspect: "9:16",
-      badge: "Базовый · Lifestyle",
-      duration: "0:34",
-      title: "Вика — Travel Diary «Казбеги»",
-      subtitle: "Сплит-экран, мягкий ритм под музыку, аккуратная типографика и чистый цветокор.",
-      tags: ["9:16", "Сплит-экран", "Цветокор"],
-      videoSrc: "./media/case_vika_kazbegi.mp4",
-      posterSrc: "./media/case_vika_kazbegi.jpg",
+      id: "lifestyle-pack",
+      grid: "6",
+      badge: "Базовый · 6 роликов",
+      title: "Личный бренд и Lifestyle",
+      subtitle: "Серия Reels для блога и путешествий: сплит-экраны, чистые субтитры, мягкий цветокор и ритм под музыку.",
+      tags: ["9:16", "Сплит-экран", "Субтитры", "Цветокор"],
       calcTierId: "montage-basic",
-      calcNote: "Хочу монтаж в стиле кейса «Казбеги» (Вика)"
+      calcNote: "Хочу монтаж в стиле серии Lifestyle Reels",
+      items: [
+        { id: "life_01", title: "Казбеги", duration: "0:34", aspect: "9:16", posterSrc: "./media/life_01.jpg", videoSrc: "./media/life_01.mp4" },
+        { id: "life_02", title: "Лапландия", duration: "0:17", aspect: "9:16", posterSrc: "./media/life_02.jpg", videoSrc: "./media/life_02.mp4" },
+        { id: "life_03", title: "Закат у моря", duration: "0:21", aspect: "9:16", posterSrc: "./media/life_03.jpg", videoSrc: "./media/life_03.mp4" },
+        { id: "life_04", title: "Ferrari V8", duration: "0:51", aspect: "9:16", posterSrc: "./media/life_04.jpg", videoSrc: "./media/life_04.mp4" },
+        { id: "life_05", title: "Обзор Wagyu", duration: "0:29", aspect: "9:16", posterSrc: "./media/life_05.jpg", videoSrc: "./media/life_05.mp4" },
+        { id: "life_06", title: "Fashion / Влог", duration: "0:33", aspect: "9:16", posterSrc: "./media/life_06.jpg", videoSrc: "./media/life_06.mp4" }
+      ]
     },
     {
-      id: "case-raw-to-pro",
-      aspect: "9:16",
-      badge: "Продакшн",
-      duration: "0:20",
-      title: "«RAW → PRO» — Кино-продакшн",
-      subtitle: "Из сырого LOG в кино: ротоскопинг текста за объектом, трекинг, LUT и саунд-дизайн.",
-      tags: ["60 FPS", "Ротоскопинг", "Саунд-дизайн"],
-      videoSrc: "./media/case_raw_to_pro.mp4",
-      posterSrc: "./media/case_raw_to_pro.jpg",
+      id: "production-pack",
+      grid: "4",
+      badge: "Продакшн · 4 ролика",
+      title: "Графика, трекинг и динамика",
+      subtitle: "Анимированные таблицы и инфографика, 3D-интеграция в кадр, 60 FPS моушн и плотный саунд-дизайн.",
+      tags: ["60 FPS", "Инфографика", "3D-трекинг", "Саунд-дизайн"],
       calcTierId: "montage-production",
-      calcNote: "Хочу монтаж в стиле кейса «RAW → PRO»"
-    },
-    {
-      id: "case-youtube-altyn",
-      aspect: "16:9",
-      featured: true,
-      badge: "Тяжёлый / YouTube",
-      duration: "0:41 фрагмент",
-      title: "«Алтын» — YouTube-выпуск",
-      subtitle: "Длинный финтех-выпуск: 3D-анимация банковских интерфейсов, инфографика, B-roll и плотный сторителлинг.",
-      tags: ["16:9 · YouTube", "UI-анимация", "Сторителлинг"],
-      videoSrc: "./media/case_youtube_altyn.mp4",
-      posterSrc: "./media/case_youtube_altyn.jpg",
-      calcTierId: "montage-heavy",
-      calcNote: "Хочу монтаж в стиле кейса «Алтын» (YouTube)"
+      calcNote: "Хочу монтаж уровня Продакшн (графика и динамика)",
+      items: [
+        { id: "prod_01", title: "Times Square 3D", duration: "0:07", aspect: "9:16", posterSrc: "./media/prod_01.jpg", videoSrc: "./media/prod_01.mp4" },
+        { id: "prod_02", title: "Tier-List графика", duration: "0:10", aspect: "9:16", posterSrc: "./media/prod_02.jpg", videoSrc: "./media/prod_02.mp4" },
+        { id: "prod_03", title: "Ночная Москва", duration: "0:15", aspect: "9:16", posterSrc: "./media/prod_03.jpg", videoSrc: "./media/prod_03.mp4" },
+        { id: "prod_04", title: "Dopamine Моушн", duration: "0:20", aspect: "9:16", posterSrc: "./media/prod_04.jpg", videoSrc: "./media/prod_04.mp4" }
+      ]
     }
   ],
+
+  featuredCase: {
+    id: "youtube-fintech",
+    aspect: "16:9",
+    badge: "Тяжёлый / YouTube",
+    duration: "0:41 фрагмент",
+    title: "Финтех-выпуск · YouTube",
+    subtitle: "Длинный выпуск в 16:9: 3D-анимация банковских интерфейсов, инфографика, B-roll и плотный сторителлинг.",
+    tags: ["16:9 · YouTube", "UI-анимация", "Сторителлинг"],
+    videoSrc: "./media/yt_fintech_01.mp4",
+    posterSrc: "./media/yt_fintech_01.jpg",
+    calcTierId: "montage-heavy",
+    calcNote: "Хочу тяжёлый YouTube-монтаж (16:9)"
+  },
 
   faq: [
     {

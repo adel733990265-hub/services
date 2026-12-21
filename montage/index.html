@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
   <!-- ===================== FLOATING GLASS PILL HEADER ===================== -->
@@ -109,7 +109,7 @@
         <div class="section-head section-head--compact">
           <div>
             <span class="section-kicker">Портфолио</span>
-            <h2 class="section-title">Три живых кейса</h2>
+            <h2 class="section-title">Живые кейсы</h2>
           </div>
         </div>
 
@@ -282,8 +282,11 @@
     <div class="modal__dialog modal__dialog--video" id="video-modal-dialog">
       <button type="button" class="modal__close" data-close-modal="video-modal" aria-label="Закрыть видео">×</button>
       <div class="video-modal__media">
+        <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Предыдущий ролик" hidden>‹</button>
         <video id="lightbox-video" controls playsinline preload="metadata"></video>
+        <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Следующий ролик" hidden>›</button>
       </div>
+      <div class="lightbox-playlist" id="lightbox-playlist" hidden></div>
       <div class="video-modal__info">
         <div class="video-modal__meta">
           <h3 id="video-modal-title"></h3>
@@ -325,7 +328,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./pricing-config.js?v=6"></script>
-  <script src="./app.js?v=6"></script>
+  <script src="./pricing-config.js?v=8"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>

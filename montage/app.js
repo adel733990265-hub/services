@@ -502,37 +502,92 @@
     document.getElementById("mobile-bar-tg").href = tgHref;
   }
 
-  function applyCaseToCalculator(item) {
-    state.calc.tierId = item.calcTierId;
-    state.calc.qty = item.calcTierId === "montage-heavy" ? 1 : CAT.calculator.defaultQty;
-    state.calc.note = item.calcNote || "";
+  function applyCaseToCalculator(source) {
+    state.calc.tierId = source.calcTierId;
+    state.calc.qty = source.calcTierId === "montage-heavy" ? 1 : CAT.calculator.defaultQty;
+    state.calc.note = source.calcNote || "";
     const noteEl = document.getElementById("calc-note");
     if (noteEl) noteEl.value = state.calc.note;
     renderCalculator();
     document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
   }
 
-  let activeLightboxItem = null;
+  let activeLightbox = { collection: null, index: 0, featured: null };
 
-  function openVideoModal(item) {
-    const modal = document.getElementById("video-modal");
+  function loadLightboxMedia() {
     const dialog = document.getElementById("video-modal-dialog");
     const video = document.getElementById("lightbox-video");
-    activeLightboxItem = item;
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
+    const playlist = document.getElementById("lightbox-playlist");
+
+    let item, groupTitle, groupMeta, calcSource;
+    if (activeLightbox.collection) {
+      const col = activeLightbox.collection;
+      item = col.items[activeLightbox.index];
+      groupTitle = `${col.title} · ${item.title}`;
+      groupMeta = `${activeLightbox.index + 1} из ${col.items.length} · ${item.duration}`;
+      calcSource = col;
+
+      const hasMany = col.items.length > 1;
+      prevBtn.hidden = !hasMany;
+      nextBtn.hidden = !hasMany;
+      playlist.hidden = !hasMany;
+      playlist.innerHTML = "";
+      col.items.forEach((it, idx) => {
+        const pill = el("button", `playlist-pill${idx === activeLightbox.index ? " is-active" : ""}`, it.title);
+        pill.type = "button";
+        pill.addEventListener("click", () => {
+          activeLightbox.index = idx;
+          loadLightboxMedia();
+        });
+        playlist.appendChild(pill);
+      });
+    } else if (activeLightbox.featured) {
+      item = activeLightbox.featured;
+      groupTitle = item.title;
+      groupMeta = item.subtitle;
+      calcSource = item;
+      prevBtn.hidden = true;
+      nextBtn.hidden = true;
+      playlist.hidden = true;
+      playlist.innerHTML = "";
+    } else {
+      return;
+    }
 
     dialog.classList.toggle("is-portrait", item.aspect === "9:16");
-    document.getElementById("video-modal-title").textContent = item.title;
-    document.getElementById("video-modal-subtitle").textContent = item.subtitle;
+    document.getElementById("video-modal-title").textContent = groupTitle;
+    document.getElementById("video-modal-subtitle").textContent = groupMeta;
     document.getElementById("video-modal-cta").href = buildTgUrl([
       initialClient ? `Клиент: ${initialClient}` : null,
-      `Привет! Понравился кейс «${item.title}». Хочу похожий монтаж.`
+      `Привет! Понравился кейс «${groupTitle}». Хочу похожий монтаж.`
     ].filter(Boolean).join("\n"));
 
     video.src = item.videoSrc;
     video.poster = item.posterSrc || "";
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
     video.play().catch(() => {});
+  }
+
+  function openCollectionModal(col, startIndex) {
+    activeLightbox = { collection: col, index: startIndex || 0, featured: null };
+    document.getElementById("video-modal").hidden = false;
+    document.body.style.overflow = "hidden";
+    loadLightboxMedia();
+  }
+
+  function openFeaturedModal(item) {
+    activeLightbox = { collection: null, index: 0, featured: item };
+    document.getElementById("video-modal").hidden = false;
+    document.body.style.overflow = "hidden";
+    loadLightboxMedia();
+  }
+
+  function stepLightbox(dir) {
+    if (!activeLightbox.collection) return;
+    const len = activeLightbox.collection.items.length;
+    activeLightbox.index = (activeLightbox.index + dir + len) % len;
+    loadLightboxMedia();
   }
 
   function closeVideoModal() {
@@ -544,10 +599,53 @@
     video.load();
     modal.hidden = true;
     document.body.style.overflow = "";
-    activeLightboxItem = null;
+    activeLightbox = { collection: null, index: 0, featured: null };
   }
 
-  function createCaseMedia(item) {
+  function createWallTile(col, item, idx) {
+    const tile = el("button", "wall-tile");
+    tile.type = "button";
+    tile.setAttribute("aria-label", `Смотреть: ${item.title} (${item.duration})`);
+
+    const img = document.createElement("img");
+    img.src = item.posterSrc;
+    img.alt = `${col.title} — ${item.title}`;
+    img.decoding = "async";
+    tile.appendChild(img);
+
+    const preview = document.createElement("video");
+    preview.src = item.videoSrc;
+    preview.muted = true;
+    preview.loop = true;
+    preview.playsInline = true;
+    preview.preload = "none";
+    tile.appendChild(preview);
+
+    const overlay = el("div", "wall-tile__overlay");
+    overlay.appendChild(el("span", "wall-tile__dur", item.duration));
+    overlay.appendChild(el("span", "wall-tile__title", item.title));
+    tile.appendChild(overlay);
+
+    const play = el("span", "wall-tile__play");
+    play.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+    tile.appendChild(play);
+
+    if (window.matchMedia("(hover: hover)").matches) {
+      tile.addEventListener("mouseenter", () => {
+        preview.play().then(() => tile.classList.add("is-previewing")).catch(() => {});
+      });
+      tile.addEventListener("mouseleave", () => {
+        tile.classList.remove("is-previewing");
+        preview.pause();
+        preview.currentTime = 0;
+      });
+    }
+
+    tile.addEventListener("click", () => openCollectionModal(col, idx));
+    return tile;
+  }
+
+  function createFeaturedMedia(item) {
     const media = el("div", "case-media");
     const img = document.createElement("img");
     img.src = item.posterSrc;
@@ -586,7 +684,7 @@
       });
     }
 
-    media.addEventListener("click", () => openVideoModal(item));
+    media.addEventListener("click", () => openFeaturedModal(item));
     return media;
   }
 
@@ -594,64 +692,73 @@
     const grid = document.getElementById("works-grid");
     grid.innerHTML = "";
 
-    (CFG.cases || []).forEach((item) => {
-      if (item.featured) {
-        const stage = el("article", "case-feature");
-        bindSpotlight(stage);
-        stage.appendChild(createCaseMedia(item));
+    (CFG.collections || []).forEach((col) => {
+      const card = el("article", "wall-card");
+      bindSpotlight(card);
 
-        const info = el("div", "case-feature-info");
-        const badge = el("span", "case-badge case-badge--accent", item.badge);
-        badge.style.alignSelf = "flex-start";
-        info.appendChild(badge);
-        info.appendChild(el("h3", "case-feature-title", item.title));
-        info.appendChild(el("p", "case-feature-subtitle", item.subtitle));
+      const header = el("div", "wall-header");
+      header.appendChild(el("span", "case-badge case-badge--accent", col.badge));
+      header.appendChild(el("span", "wall-count-hint", "Нажмите на любой ролик"));
+      card.appendChild(header);
 
-        const tags = el("div", "case-tags");
-        (item.tags || []).forEach((t) => tags.appendChild(el("span", "case-tag", t)));
-        info.appendChild(tags);
+      const wall = el("div", `wall-grid wall-grid--${col.grid}`);
+      col.items.forEach((item, idx) => wall.appendChild(createWallTile(col, item, idx)));
+      card.appendChild(wall);
 
-        const actions = el("div", "case-actions");
-        const watchBtn = el("button", "btn btn--primary btn--md", "Смотреть фрагмент");
-        watchBtn.type = "button";
-        watchBtn.addEventListener("click", () => openVideoModal(item));
-        const wantBtn = el("button", "btn btn--glass btn--md cabochon-btn", "Хочу похожий");
-        wantBtn.type = "button";
-        wantBtn.addEventListener("click", () => applyCaseToCalculator(item));
-        actions.appendChild(watchBtn);
-        actions.appendChild(wantBtn);
-        info.appendChild(actions);
+      const body = el("div", "wall-body");
+      body.appendChild(el("h3", "case-title", col.title));
+      body.appendChild(el("p", "case-subtitle", col.subtitle));
 
-        stage.appendChild(info);
-        grid.appendChild(stage);
-      } else {
-        const card = el("article", "case-card");
-        bindSpotlight(card);
-        card.appendChild(createCaseMedia(item));
+      const tags = el("div", "case-tags");
+      (col.tags || []).forEach((t) => tags.appendChild(el("span", "case-tag", t)));
+      body.appendChild(tags);
 
-        const body = el("div", "case-body");
-        body.appendChild(el("h3", "case-title", item.title));
-        body.appendChild(el("p", "case-subtitle", item.subtitle));
+      const actions = el("div", "case-actions");
+      const watchAll = el("button", "btn btn--primary btn--sm", `Смотреть все (${col.items.length})`);
+      watchAll.type = "button";
+      watchAll.addEventListener("click", () => openCollectionModal(col, 0));
+      const wantBtn = el("button", "btn btn--glass btn--sm cabochon-btn", "Хочу похожий");
+      wantBtn.type = "button";
+      wantBtn.addEventListener("click", () => applyCaseToCalculator(col));
+      actions.appendChild(watchAll);
+      actions.appendChild(wantBtn);
+      body.appendChild(actions);
 
-        const tags = el("div", "case-tags");
-        (item.tags || []).forEach((t) => tags.appendChild(el("span", "case-tag", t)));
-        body.appendChild(tags);
-
-        const actions = el("div", "case-actions");
-        const watchBtn = el("button", "btn btn--primary btn--sm", "Смотреть");
-        watchBtn.type = "button";
-        watchBtn.addEventListener("click", () => openVideoModal(item));
-        const wantBtn = el("button", "btn btn--glass btn--sm cabochon-btn", "Хочу похожий");
-        wantBtn.type = "button";
-        wantBtn.addEventListener("click", () => applyCaseToCalculator(item));
-        actions.appendChild(watchBtn);
-        actions.appendChild(wantBtn);
-        body.appendChild(actions);
-
-        card.appendChild(body);
-        grid.appendChild(card);
-      }
+      card.appendChild(body);
+      grid.appendChild(card);
     });
+
+    if (CFG.featuredCase) {
+      const item = CFG.featuredCase;
+      const stage = el("article", "case-feature");
+      bindSpotlight(stage);
+      stage.appendChild(createFeaturedMedia(item));
+
+      const info = el("div", "case-feature-info");
+      const badge = el("span", "case-badge case-badge--accent", item.badge);
+      badge.style.alignSelf = "flex-start";
+      info.appendChild(badge);
+      info.appendChild(el("h3", "case-feature-title", item.title));
+      info.appendChild(el("p", "case-feature-subtitle", item.subtitle));
+
+      const tags = el("div", "case-tags");
+      (item.tags || []).forEach((t) => tags.appendChild(el("span", "case-tag", t)));
+      info.appendChild(tags);
+
+      const actions = el("div", "case-actions");
+      const watchBtn = el("button", "btn btn--primary btn--md", "Смотреть фрагмент");
+      watchBtn.type = "button";
+      watchBtn.addEventListener("click", () => openFeaturedModal(item));
+      const wantBtn = el("button", "btn btn--glass btn--md cabochon-btn", "Хочу похожий");
+      wantBtn.type = "button";
+      wantBtn.addEventListener("click", () => applyCaseToCalculator(item));
+      actions.appendChild(watchBtn);
+      actions.appendChild(wantBtn);
+      info.appendChild(actions);
+
+      stage.appendChild(info);
+      grid.appendChild(stage);
+    }
   }
 
   function renderFaq() {
@@ -711,11 +818,15 @@
     const modalCalcBtn = document.getElementById("video-modal-calc-btn");
     if (modalCalcBtn) {
       modalCalcBtn.addEventListener("click", () => {
-        const item = activeLightboxItem;
+        const src = activeLightbox.collection || activeLightbox.featured;
         closeVideoModal();
-        if (item) applyCaseToCalculator(item);
+        if (src) applyCaseToCalculator(src);
       });
     }
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
+    if (prevBtn) prevBtn.addEventListener("click", () => stepLightbox(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => stepLightbox(1));
 
     document.querySelectorAll("[data-close-modal]").forEach((n) => {
       n.addEventListener("click", () => {
@@ -726,6 +837,11 @@
       });
     });
     document.addEventListener("keydown", (e) => {
+      const vm = document.getElementById("video-modal");
+      if (vm && !vm.hidden) {
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+      }
       if (e.key === "Escape") {
         closeVideoModal();
         const sm = document.getElementById("share-modal");
