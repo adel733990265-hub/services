@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Сайты-обложки — Монтаж, AI и Telegram</title>
+  <meta name="description" content="Три отдельных сайта-обложки для клиентов: Монтаж, AI-продакшн и Telegram-боты с Mini Apps. Связь: @zzxfjehjehsg1337" />
+  <meta name="theme-color" content="#050507" />
+
+  <script>
+    // Автоперенаправление старых ссылок ?tab=... на отдельные сайты
+    (function () {
+      var sp = new URLSearchParams(window.location.search);
+      var tab = (sp.get("tab") || "").toLowerCase();
+      var map = {
+        montage: "./montage/",
+        reels: "./montage/",
+        shorts: "./montage/",
+        youtube: "./montage/",
+        vfx: "./montage/",
+        ai: "./ai/",
+        tg: "./telegram/",
+        telegram: "./telegram/"
+      };
+      if (tab && map[tab]) {
+        sp.delete("tab");
+        var qs = sp.toString();
+        window.location.replace(map[tab] + (qs ? "?" + qs : ""));
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./hub.css?v=5" />
+</head>
+<body>
+  <div class="hub-bg" aria-hidden="true"></div>
+
+  <header class="hub-header">
+    <div class="hub-pill">
+      <div class="hub-contacts">
+        <a class="contact-chip" href="https://t.me/zzxfjehjehsg1337" target="_blank" rel="noopener noreferrer">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>@zzxfjehjehsg1337</span>
+        </a>
+        <a class="contact-chip contact-chip--muted" href="https://instagram.com/nelegalchikk" target="_blank" rel="noopener noreferrer">
+          <span>@nelegalchikk</span>
+        </a>
+      </div>
+      <a class="btn-mini" href="https://t.me/zzxfjehjehsg1337" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+    </div>
+  </header>
+
+  <main class="hub-main">
+    <div class="container">
+      <div class="hub-head">
+        <h1 class="hub-title">Три направления — три отдельных сайта</h1>
+        <p class="hub-sub">Выберите нужный сайт для отправки клиенту. Можно сразу подставить имя.</p>
+      </div>
+
+      <div class="agent-bar">
+        <label class="agent-label" for="client-name-input">Персонализация для агента</label>
+        <div class="agent-input-row">
+          <input
+            type="text"
+            id="client-name-input"
+            class="agent-input"
+            placeholder="Имя клиента (например: Алексей)"
+            maxlength="40"
+          />
+          <button type="button" class="agent-clear" id="client-clear-btn" hidden>Сбросить</button>
+        </div>
+      </div>
+
+      <div class="sites-grid">
+        <!-- 1. MONTAGE (Titanium Pro) -->
+        <article class="site-card site-card--titanium">
+          <div class="site-card__glow" aria-hidden="true"></div>
+          <div class="site-card__top">
+            <span class="site-card__badge">Titanium Pro</span>
+            <span class="site-card__path">/montage/</span>
+          </div>
+          <h2 class="site-card__title">Монтаж</h2>
+          <p class="site-card__desc">3 живых кейса: Вика, RAW → PRO и YouTube. Базовый, Продакшн и Тяжёлый монтаж.</p>
+
+          <div class="site-card__prices">
+            <div class="price-row"><span>Базовый</span><strong>от 800 ₽</strong></div>
+            <div class="price-row"><span>Продакшн</span><strong>от 1 750 ₽</strong></div>
+            <div class="price-row"><span>Тяжёлый / YouTube</span><strong>от 9 000 ₽</strong></div>
+          </div>
+
+          <div class="site-card__url" data-url-preview="montage"></div>
+
+          <div class="site-card__actions">
+            <a class="btn btn--titanium" data-open="montage" href="./montage/">Открыть сайт ↗</a>
+            <button type="button" class="btn btn--ghost" data-copy="montage">Копировать</button>
+          </div>
+        </article>
+
+        <!-- 2. AI PRODUCTION (Obsidian Amber Noir) -->
+        <article class="site-card site-card--amber">
+          <div class="site-card__glow" aria-hidden="true"></div>
+          <div class="site-card__top">
+            <span class="site-card__badge">Amber Noir</span>
+            <span class="site-card__path">/ai/</span>
+          </div>
+          <h2 class="site-card__title">AI-продакшн</h2>
+          <p class="site-card__desc">ИИ-креатив, ИИ-аватар и уникальный цифровой персонаж для бренда.</p>
+
+          <div class="site-card__prices">
+            <div class="price-row"><span>ИИ-креатив</span><strong>от 3 000 ₽</strong></div>
+            <div class="price-row"><span>ИИ-аватар</span><strong>от 4 000 ₽</strong></div>
+            <div class="price-row"><span>ИИ-персонаж</span><strong>Обсуждается</strong></div>
+          </div>
+
+          <div class="site-card__url" data-url-preview="ai"></div>
+
+          <div class="site-card__actions">
+            <a class="btn btn--amber" data-open="ai" href="./ai/">Открыть сайт ↗</a>
+            <button type="button" class="btn btn--ghost" data-copy="ai">Копировать</button>
+          </div>
+        </article>
+
+        <!-- 3. TELEGRAM BOTS & MINI APPS (VisionOS Liquid Glass) -->
+        <article class="site-card site-card--sapphire">
+          <div class="site-card__glow" aria-hidden="true"></div>
+          <div class="site-card__top">
+            <span class="site-card__badge">VisionOS Glass</span>
+            <span class="site-card__path">/telegram/</span>
+          </div>
+          <h2 class="site-card__title">Telegram-боты & Apps</h2>
+          <p class="site-card__desc">Под ключ с живыми кейсами: Безработный и Расписание ГУУ.</p>
+
+          <div class="site-card__prices">
+            <div class="price-row"><span>Telegram-бот</span><strong>25 000 ₽</strong></div>
+            <div class="price-row"><span>Mini App</span><strong>35 000 ₽</strong></div>
+            <div class="price-row"><span>Бот + App + AI</span><strong>55 000 ₽</strong></div>
+          </div>
+
+          <div class="site-card__url" data-url-preview="telegram"></div>
+
+          <div class="site-card__actions">
+            <a class="btn btn--sapphire" data-open="telegram" href="./telegram/">Открыть сайт ↗</a>
+            <button type="button" class="btn btn--ghost" data-copy="telegram">Копировать</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (function () {
+      "use strict";
+      var input = document.getElementById("client-name-input");
+      var clearBtn = document.getElementById("client-clear-btn");
+      var toast = document.getElementById("toast");
+
+      var baseRoot = window.location.origin + window.location.pathname.replace(/index\.html$/i, "");
+      if (!baseRoot.endsWith("/")) baseRoot += "/";
+
+      function buildUrl(slug) {
+        var name = input.value.trim();
+        var rel = "./" + slug + "/";
+        var abs = baseRoot + slug + "/";
+        if (name) {
+          var q = "?client=" + encodeURIComponent(name);
+          return { rel: rel + q, abs: abs + q };
+        }
+        return { rel: rel, abs: abs };
+      }
+
+      function updateAll() {
+        var name = input.value.trim();
+        clearBtn.hidden = !name;
+        ["montage", "ai", "telegram"].forEach(function (slug) {
+          var urls = buildUrl(slug);
+          var link = document.querySelector('[data-open="' + slug + '"]');
+          var preview = document.querySelector('[data-url-preview="' + slug + '"]');
+          if (link) link.href = urls.rel;
+          if (preview) preview.textContent = urls.abs.replace(/^https?:\/\//, "");
+        });
+      }
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { toast.hidden = true; }, 2200);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("Ссылка скопирована ✓");
+          }).catch(function () { fallbackCopy(text); });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Ссылка скопирована ✓");
+      }
+
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          copyText(buildUrl(btn.getAttribute("data-copy")).abs);
+        });
+      });
+
+      input.addEventListener("input", updateAll);
+      clearBtn.addEventListener("click", function () {
+        input.value = "";
+        updateAll();
+        input.focus();
+      });
+
+      updateAll();
+    })();
+  </script>
+</body>
+</html>
