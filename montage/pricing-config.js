@@ -122,17 +122,17 @@ window.SITE_CONFIG = {
       grid: "6",
       badge: "Базовый · 6 роликов",
       title: "Личный бренд и Lifestyle",
-      subtitle: "Серия Reels для блога и путешествий: сплит-экраны, чистые субтитры, мягкий цветокор и ритм под музыку.",
-      tags: ["9:16", "Сплит-экран", "Субтитры", "Цветокор"],
+      subtitle: "Сторителлинг, разговорные и креативные Reels: плотная нарезка речи, графика, мемы и живой ритм.",
+      tags: ["9:16", "Сторителлинг", "Субтитры", "Динамика"],
       calcTierId: "montage-basic",
       calcNote: "Хочу монтаж в стиле серии Lifestyle Reels",
       items: [
-        { id: "life_01", title: "Казбеги", duration: "0:34", aspect: "9:16", posterSrc: "./media/life_01.jpg", videoSrc: "./media/life_01.mp4" },
-        { id: "life_02", title: "Лапландия", duration: "0:17", aspect: "9:16", posterSrc: "./media/life_02.jpg", videoSrc: "./media/life_02.mp4" },
-        { id: "life_03", title: "Закат у моря", duration: "0:21", aspect: "9:16", posterSrc: "./media/life_03.jpg", videoSrc: "./media/life_03.mp4" },
-        { id: "life_04", title: "Ferrari V8", duration: "0:51", aspect: "9:16", posterSrc: "./media/life_04.jpg", videoSrc: "./media/life_04.mp4" },
-        { id: "life_05", title: "Обзор Wagyu", duration: "0:29", aspect: "9:16", posterSrc: "./media/life_05.jpg", videoSrc: "./media/life_05.mp4" },
-        { id: "life_06", title: "Fashion / Влог", duration: "0:33", aspect: "9:16", posterSrc: "./media/life_06.jpg", videoSrc: "./media/life_06.mp4" }
+        { id: "life_01", title: "Жизнь в Грузии · GTA", duration: "0:17", aspect: "9:16", posterSrc: "./media/life_01.jpg?v=9", videoSrc: "./media/life_01.mp4?v=9" },
+        { id: "life_02", title: "Права в Грузии", duration: "0:50", aspect: "9:16", posterSrc: "./media/life_02.jpg?v=9", videoSrc: "./media/life_02.mp4?v=9" },
+        { id: "life_03", title: "История · Грузия", duration: "0:50", aspect: "9:16", posterSrc: "./media/life_03.jpg?v=9", videoSrc: "./media/life_03.mp4?v=9" },
+        { id: "life_04", title: "Обзор парфюмов", duration: "0:50", aspect: "9:16", posterSrc: "./media/life_04.jpg?v=9", videoSrc: "./media/life_04.mp4?v=9" },
+        { id: "life_05", title: "Конфликт с риелтором", duration: "0:50", aspect: "9:16", posterSrc: "./media/life_05.jpg?v=9", videoSrc: "./media/life_05.mp4?v=9" },
+        { id: "life_06", title: "Girl Talk", duration: "0:50", aspect: "9:16", posterSrc: "./media/life_06.jpg?v=9", videoSrc: "./media/life_06.mp4?v=9" }
       ]
     },
     {
