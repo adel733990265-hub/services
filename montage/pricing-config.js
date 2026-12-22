@@ -137,18 +137,17 @@ window.SITE_CONFIG = {
     },
     {
       id: "production-pack",
-      grid: "4",
-      badge: "Продакшн · 4 ролика",
+      grid: "3",
+      badge: "Продакшн · 3 ролика",
       title: "Графика, трекинг и динамика",
       subtitle: "Анимированные таблицы и инфографика, 3D-интеграция в кадр, 60 FPS моушн и плотный саунд-дизайн.",
       tags: ["60 FPS", "Инфографика", "3D-трекинг", "Саунд-дизайн"],
       calcTierId: "montage-production",
       calcNote: "Хочу монтаж уровня Продакшн (графика и динамика)",
       items: [
-        { id: "prod_01", title: "Times Square 3D", duration: "0:07", aspect: "9:16", posterSrc: "./media/prod_01.jpg", videoSrc: "./media/prod_01.mp4" },
-        { id: "prod_02", title: "Tier-List графика", duration: "0:10", aspect: "9:16", posterSrc: "./media/prod_02.jpg", videoSrc: "./media/prod_02.mp4" },
-        { id: "prod_03", title: "Ночная Москва", duration: "0:15", aspect: "9:16", posterSrc: "./media/prod_03.jpg", videoSrc: "./media/prod_03.mp4" },
-        { id: "prod_04", title: "Dopamine Моушн", duration: "0:20", aspect: "9:16", posterSrc: "./media/prod_04.jpg", videoSrc: "./media/prod_04.mp4" }
+        { id: "prod_01", title: "Times Square 3D", duration: "0:07", aspect: "9:16", posterSrc: "./media/prod_01.jpg?v=16", videoSrc: "./media/prod_01.mp4?v=16" },
+        { id: "prod_02", title: "Tier-List графика", duration: "0:10", aspect: "9:16", posterSrc: "./media/prod_02.jpg?v=16", videoSrc: "./media/prod_02.mp4?v=16" },
+        { id: "prod_apple_tg", title: "Apple Motion · Showreel", duration: "0:21", aspect: "9:16", posterSrc: "./media/prod_apple_tg.jpg?v=16", videoSrc: "./media/prod_apple_tg_v07.mp4?v=16" }
       ]
     }
   ],

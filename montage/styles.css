@@ -680,6 +680,9 @@ button { cursor: pointer; }
 .wall-grid { display: grid; gap: 8px; margin-bottom: 18px; }
 .wall-grid--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .wall-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wall-grid--1 { grid-template-columns: minmax(0, 280px); justify-content: center; }
+.wall-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wall-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 
 .wall-tile {
   position: relative;
@@ -695,6 +698,9 @@ button { cursor: pointer; }
 }
 .wall-grid--6 .wall-tile { aspect-ratio: 9 / 13.4; }
 .wall-grid--4 .wall-tile { aspect-ratio: 9 / 10.2; }
+.wall-grid--1 .wall-tile { aspect-ratio: 9 / 16; }
+.wall-grid--2 .wall-tile { aspect-ratio: 9 / 16; }
+.wall-grid--3 .wall-tile { aspect-ratio: 9 / 16; }
 
 .wall-tile:hover {
   transform: translateY(-2px);
@@ -1058,6 +1064,8 @@ button { cursor: pointer; }
   .wall-card { padding: 14px 14px 18px; border-radius: 22px; }
   .wall-grid--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .wall-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .wall-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .wall-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .wall-tile { border-radius: 11px; }
   .wall-tile__play { width: 28px; height: 28px; }
   .wall-tile__title { font-size: 10.5px; }
